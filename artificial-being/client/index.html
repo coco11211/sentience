@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artificial Being - Ari</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 3D World Canvas -->
+    <div id="world-container">
+      <canvas id="world-canvas"></canvas>
+
+      <!-- In-world HUD overlay -->
+      <div id="hud">
+        <div class="hud-section">
+          <div class="hud-label">Position:</div>
+          <div id="hud-position">0, 0, 0</div>
+        </div>
+        <div class="hud-section">
+          <div class="hud-label">Current Goal:</div>
+          <div id="hud-goal">Initializing...</div>
+        </div>
+        <div class="hud-section">
+          <div class="hud-label">Focus:</div>
+          <div id="hud-focus">None</div>
+        </div>
+        <div class="hud-section">
+          <div class="hud-label">Mood:</div>
+          <div id="hud-mood">Calm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar: Brain Room & Memory -->
+    <div id="sidebar">
+      <!-- Brain Room Panel -->
+      <div id="brain-room" class="panel">
+        <h2>Brain Room - Ari's Mind</h2>
+
+        <div class="brain-section">
+          <h3>Drives</h3>
+          <div id="drives-display"></div>
+        </div>
+
+        <div class="brain-section">
+          <h3>Emotions</h3>
+          <div id="emotions-display"></div>
+        </div>
+
+        <div class="brain-section">
+          <h3>Current Plan</h3>
+          <div id="plan-display">No active plan</div>
+        </div>
+
+        <div class="brain-section">
+          <h3>Personality</h3>
+          <div id="personality-display"></div>
+        </div>
+
+        <div class="brain-section">
+          <h3>Inner Monologue</h3>
+          <div id="monologue-display"></div>
+        </div>
+      </div>
+
+      <!-- Memory Timeline Panel -->
+      <div id="memory-panel" class="panel">
+        <h2>Memory Timeline</h2>
+        <div id="memory-list"></div>
+      </div>
+
+      <!-- Console Panel -->
+      <div id="console-panel" class="panel">
+        <h2>Console</h2>
+        <div id="console-output"></div>
+        <div id="console-input-container">
+          <input type="text" id="console-input" placeholder="Ask Ari something..." />
+          <button id="console-send">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js"
+      }
+    }
+  </script>
+
+  <!-- Load modules -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "identity": {
+    "name": "Ari",
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "personality": {
+      "curiosity": 0.7,
+      "caution": 0.4,
+      "sociability": 0.6,
+      "orderliness": 0.5
+    }
+  },
+  "memory": {
+    "episodes": [],
+    "semantic": {
+      "home_position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "favorite_places": [],
+      "known_objects": {}
+    }
+  },
+  "history": {
+    "moodTrace": [],
+    "driveTrace": []
+  }
+}

@@ -1,0 +1,295 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  background-color: #0a0a0a;
+  color: #e0e0e0;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* World Container */
+#world-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+#world-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* HUD Overlay */
+#hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  min-width: 250px;
+}
+
+.hud-section {
+  margin-bottom: 10px;
+}
+
+.hud-label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+#hud-position,
+#hud-goal,
+#hud-focus,
+#hud-mood {
+  font-size: 13px;
+  color: #4fc3f7;
+}
+
+/* Sidebar */
+#sidebar {
+  width: 400px;
+  background: #1a1a1a;
+  border-left: 1px solid #333;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel {
+  padding: 20px;
+  border-bottom: 1px solid #333;
+}
+
+.panel h2 {
+  font-size: 16px;
+  color: #4fc3f7;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.panel h3 {
+  font-size: 13px;
+  color: #66bb6a;
+  margin-bottom: 8px;
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+/* Brain Room */
+.brain-section {
+  margin-bottom: 15px;
+}
+
+.drive-bar,
+.emotion-bar {
+  margin-bottom: 6px;
+}
+
+.bar-label {
+  font-size: 11px;
+  color: #aaa;
+  margin-bottom: 2px;
+}
+
+.bar-container {
+  width: 100%;
+  height: 16px;
+  background: #222;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4fc3f7, #81d4fa);
+  transition: width 0.3s ease;
+}
+
+.bar-fill.drive {
+  background: linear-gradient(90deg, #ff9800, #ffb74d);
+}
+
+.bar-fill.emotion {
+  background: linear-gradient(90deg, #66bb6a, #81c784);
+}
+
+#plan-display,
+#personality-display {
+  font-size: 12px;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+#monologue-display {
+  font-size: 11px;
+  color: #aaa;
+  max-height: 120px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+.monologue-entry {
+  margin-bottom: 8px;
+  padding: 5px;
+  background: #222;
+  border-radius: 3px;
+  border-left: 2px solid #4fc3f7;
+}
+
+.monologue-time {
+  font-size: 9px;
+  color: #666;
+}
+
+/* Memory Panel */
+#memory-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.memory-entry {
+  background: #222;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  border-left: 3px solid #9c27b0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.memory-entry:hover {
+  background: #2a2a2a;
+}
+
+.memory-time {
+  font-size: 9px;
+  color: #666;
+  margin-bottom: 3px;
+}
+
+.memory-summary {
+  font-size: 12px;
+  color: #ddd;
+  margin-bottom: 5px;
+}
+
+.memory-tags {
+  font-size: 10px;
+  color: #888;
+}
+
+.memory-tag {
+  display: inline-block;
+  background: #333;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+
+/* Console Panel */
+#console-output {
+  background: #0d0d0d;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #333;
+  height: 200px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.console-line {
+  margin-bottom: 8px;
+}
+
+.console-user {
+  color: #4fc3f7;
+}
+
+.console-being {
+  color: #66bb6a;
+}
+
+.console-system {
+  color: #888;
+  font-style: italic;
+}
+
+#console-input-container {
+  display: flex;
+  gap: 8px;
+}
+
+#console-input {
+  flex: 1;
+  background: #0d0d0d;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 8px;
+  color: #e0e0e0;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+#console-input:focus {
+  outline: none;
+  border-color: #4fc3f7;
+}
+
+#console-send {
+  background: #4fc3f7;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  color: #000;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+#console-send:hover {
+  background: #81d4fa;
+}
+
+#console-send:active {
+  background: #29b6f6;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}

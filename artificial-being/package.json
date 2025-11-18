@@ -1,0 +1,18 @@
+{
+  "name": "artificial-being",
+  "version": "1.0.0",
+  "description": "A browser-based 3D world with an embodied agent featuring mind architecture",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "keywords": ["simulation", "ai", "3d", "consciousness"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.14.2",
+    "three": "^0.158.0"
+  }
+}
